@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ұлы географиялық ашулар әлемді қалай өзгертті? | 6-сынып</title>
+    <style>
+        /* ==========================================================================
+           1. ЖАЛПЫ СТИЛЬДЕР МЕН ТҮСТЕР ПАЛИТРАСЫ (ҚАЗАҚИ НАҚЫШ ЖӘНЕ ЗАМАНАУИ UI)
+           ========================================================================== */
+        :root {
+            --sky-blue: #0095B6;       /* Қазақ туының аспан көк түсі */
+            --sky-dark: #006B82;       /* Қою көк */
+            --gold: #F2B705;           /* Алтын күн түсі */
+            --gold-light: #FFF8E1;     /* Ашық алтын реңк */
+            --terracotta: #D9534F;     /* Қате жауап / Ескерту */
+            --emerald: #2E8B57;        /* Дұрыс жауап / Сәттілік */
+            --emerald-light: #E8F5E9;
+            --red-light: #FFEBEE;
+            --bg-cream: #F9F6F0;       /* Жұмсақ кремовый фон */
+            --card-bg: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #475569;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 10px 25px -5px rgba(0, 149, 182, 0.15);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(rgba(0, 149, 182, 0.07) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        /* ==========================================================================
+           2. ҰЛТТЫҚ ОЮ-ӨРНЕК ЖӘНЕ ЖОҒАРҒЫ ПАНЕЛЬ
+           ========================================================================== */
+        .ornament-bar {
+            height: 14px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--sky-blue) 0px,
+                var(--sky-blue) 20px,
+                var(--gold) 20px,
+                var(--gold) 40px
+            );
+            position: relative;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--sky-blue) 0%, var(--sky-dark) 100%);
+            color: white;
+            padding: 16px 20px;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-title h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-subtitle {
+            font-size: 0.85rem;
+            color: #E0F7FA;
+            display: block;
+        }
+
+        .hud-panel {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hud-badge {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .progress-wrapper {
+            max-width: 1000px;
+            margin: 12px auto 0;
+            background: rgba(255, 255, 255, 0.25);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), #FFE082);
+            transition: width 0.4s ease;
+            border-radius: 10px;
+        }
+
+        /* ==========================================================================
+           3. НЕГІЗГІ КОНТЕЙНЕР ЖӘНЕ КАРТОЧКАЛАР
+           ========================================================================== */
+        main {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid rgba(0, 149, 182, 0.12);
+            animation: fadeIn 0.45s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--sky-blue), var(--gold), var(--sky-blue));
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .section-tag {
+            background: var(--gold-light);
+            color: #9A6700;
+            border: 1px solid var(--gold);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--sky-dark);
+            font-weight: 800;
+            margin-top: 6px;
+        }
+
+        /* ==========================================================================
+           4. БАТЫРМАЛАР (ҮЛКЕН, ТҮСІНІКТІ, HOVER ЭФФЕКТІЛЕРІМЕН)
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sky-blue), var(--sky-dark));
+            color: white;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: white;
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: white;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--sky-dark);
+            border: 2px solid var(--sky-blue);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            background: #F0F9FF;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border-color);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================================================
+           5. КІРІСПЕ БЕТІ (ОҚУШЫ МӘЛІМЕТТЕРІ ЖӘНЕ ОҚУ МАҚСАТТАРЫ)
+           ========================================================================== */
+        .hero-box {
+            text-align: center;
+            padding: 10px 0 20px;
+        }
+
+        .samruk-emblem {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 14px;
+            background: var(--gold-light);
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(242, 183, 5, 0.25);
+        }
+
+        .objectives-box {
+            background: #F0F9FF;
+            border-left: 5px solid var(--sky-blue);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            text-align: left;
+            margin: 18px 0;
+            font-size: 0.92rem;
+        }
+
+        .objectives-box h4 {
+            color: var(--sky-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .objectives-box ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        .objectives-box li {
+            margin-bottom: 4px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--sky-blue);
+        }
+
+        .error-banner {
+            background: var(--red-light);
+            color: #B91C1C;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid #FCA5A5;
+            margin-bottom: 16px;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* ==========================================================================
+           6. ТЕОРИЯ ЖӘНЕ МЫСАЛДАР БӨЛІМДЕРІ
+           ========================================================================== */
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .info-card {
+            background: #F8FAFC;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            transition: transform 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--sky-blue);
+        }
+
+        .info-card h3 {
+            color: var(--sky-dark);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight-term {
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .highlight-blue {
+            background: #E0F2FE;
+            color: #075985;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .samruk-insight {
+            background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+            border: 2px solid var(--gold);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-top: 18px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .example-box {
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin-bottom: 18px;
+            background: #FFFFFF;
+        }
+
+        .example-steps {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            background: #F0FDF4;
+            border-left: 4px solid var(--emerald);
+            border-radius: 8px;
+        }
+
+        .example-steps ol {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+
+        /* ==========================================================================
+           7. ИНТЕРАКТИВТІ ТАПСЫРМАЛАР СТИЛЬДЕРІ
+           ========================================================================== */
+        .task-container {
+            background: #F8FAFC;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .task-container.correct-box {
+            border-color: var(--emerald);
+            background-color: var(--emerald-light);
+        }
+
+        .task-container.wrong-box {
+            border-color: var(--terracotta);
+            background-color: var(--red-light);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .task-badge {
+            background: var(--sky-blue);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .points-badge {
+            background: #E2E8F0;
+            color: var(--text-dark);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .task-question {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-dark);
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .option-label:hover {
+            border-color: var(--sky-blue);
+            background: #F0F9FF;
+        }
+
+        .option-label input[type="radio"],
+        .option-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--sky-blue);
+            cursor: pointer;
+        }
+
+        /* Дұрыс/Бұрыс түймелері */
+        .tf-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tf-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tf-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--border-color);
+            background: #F8FAFC;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tf-btn.active-true {
+            background: var(--emerald);
+            color: white;
+            border-color: var(--emerald);
+        }
+
+        .tf-btn.active-false {
+            background: var(--terracotta);
+            color: white;
+            border-color: var(--terracotta);
+        }
+
+        /* Сәйкестендіру және Ретін анықтау */
+        .match-row, .order-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 8px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .match-select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--sky-blue);
+            font-weight: 600;
+            background: white;
+            min-width: 210px;
+        }
+
+        .order-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .order-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--sky-blue);
+            background: #F0F9FF;
+            color: var(--sky-dark);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .order-btn:hover {
+            background: var(--sky-blue);
+            color: white;
+        }
+
+        .inline-input {
+            padding: 6px 12px;
+            border: 2px solid var(--sky-blue);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--sky-dark);
+            width: 190px;
+            margin: 4px;
+        }
+
+        .feedback-box {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .feedback-correct {
+            background: #DCFCE7;
+            color: #166534;
+            border: 1px solid #86EFAC;
+        }
+
+        .feedback-wrong {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FCA5A5;
+        }
+
+        /* ==========================================================================
+           8. ӨЗІН-ӨЗІ БАҒАЛАУ ЖӘНЕ НӘТИЖЕ КАРТОЧКАСЫ
+           ========================================================================== */
+        .reflection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin: 14px 0 24px;
+        }
+
+        .reflection-card {
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .reflection-card:hover {
+            border-color: var(--sky-blue);
+            transform: translateY(-2px);
+        }
+
+        .reflection-card.selected {
+            border-color: var(--sky-blue);
+            background: #E0F2FE;
+            box-shadow: 0 4px 12px rgba(0, 149, 182, 0.2);
+        }
+
+        .certificate-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
+            border: 4px double var(--gold);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(var(--sky-blue) 0%, var(--gold) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 149, 182, 0.3);
+            border: 5px solid white;
+        }
+
+        .score-percent {
+            font-size: 2.1rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .score-raw {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .level-banner {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin: 12px 0;
+        }
+
+        .mistake-card {
+            background: #FFF5F5;
+            border: 2px solid #FEB2B2;
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==========================================================================
+           9. БАСЫП ШЫҒАРУ (PRINT) ЖӘНЕ МОБИЛЬДІ БЕЙІМДЕЛУ
+           ========================================================================== */
+        @media print {
+            header, .ornament-bar, .no-print, footer {
+                display: none !important;
+            }
+            body {
+                background: white;
+            }
+            .section-card, .certificate-card {
+                box-shadow: none;
+                border: 2px solid #000;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .section-card {
+                padding: 18px;
+            }
+            .brand-title h1 {
+                font-size: 1.05rem;
+            }
+            .section-title {
+                font-size: 1.25rem;
+            }
+            .btn {
+                width: 100%;
+            }
+            .nav-controls {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ұлттық ою-өрнек жолағы -->
+    <div class="ornament-bar"></div>
+
+    <!-- Жоғарғы навигация және HUD панелі -->
+    <header>
+        <div class="header-container">
+            <div class="brand-title">
+                <!-- Шаңырақ SVG белгішесі -->
+                <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="28" stroke="#F2B705" stroke-width="4" fill="#006B82"/>
+                    <circle cx="32" cy="32" r="18" stroke="#F2B705" stroke-width="2.5"/>
+                    <path d="M14 32H50M32 14V50M19 19L45 45M45 19L19 45" stroke="#F2B705" stroke-width="2.5"/>
+                </svg>
+                <div>
+                    <h1>Ұлы географиялық ашулар әлемді қалай өзгертті?</h1>
+                    <span class="brand-subtitle">Дүниежүзі тарихы • 6-сынып • «The Samruk» интерактивті платформасы</span>
+                </div>
+            </div>
+
+            <div class="hud-panel" id="hudPanel">
+                <div class="hud-badge" title="Бөлім нөмірі">
+                    🧭 <span id="stepIndicator">Кіріспе</span>
+                </div>
+                <div class="hud-badge" title="Уақыт өлшегіш">
+                    ⏱️ <span id="timerDisplay">00:00</span>
+                </div>
+                <div class="hud-badge" title="Ағымдағы ұпай">
+                    ⭐ <span id="liveScoreDisplay">0</span> ұпай
+                </div>
+            </div>
+        </div>
+        <div class="progress-wrapper">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ======================================================================
+             0-БӨЛІМ: БАСТАПҚЫ БЕТ (ОҚУШЫНЫ ТІРКЕУ ЖӘНЕ ОҚУ МАҚСАТЫ)
+             ====================================================================== -->
+        <section id="step-0" class="section-card">
+            <div class="hero-box">
+                <div class="samruk-emblem">
+                    <!-- Самұрық құс стиліндегі алтын күн-құс эмблемасы -->
+                    <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                        <path d="M32 8L38 22L54 18L42 30L56 42L38 40L32 56L26 40L8 42L22 30L10 18L26 22L32 8Z" fill="#F2B705" stroke="#B45309" stroke-width="2"/>
+                        <circle cx="32" cy="31" r="7" fill="#0095B6"/>
+                    </svg>
+                </div>
+                <span class="section-tag">🦅 «THE SAMRUK» ТАРИХИ ЭКСПЕДИЦИЯСЫ</span>
+                <h2 class="section-title" style="font-size: 1.7rem; margin-top: 10px;">
+                    Ұлы географиялық ашулар әлемді қалай өзгертті?
+                </h2>
+                <p style="color: var(--text-muted); max-width: 680px; margin: 10px auto;">
+                    Қош келдің, жас зерттеуші! Самұрық құстың қанатымен бірге XV–XVI ғасырлардағы теңіз саяхаттарына аттанып, жаңа құрлықтар мен өркениеттер тоғысын зерттейік.
+                </p>
+
+                <div class="objectives-box">
+                    <h4>🎯 Сабақтың оқу мақсаттары (Learning Objectives):</h4>
+                    <ul>
+                        <li><strong>Тарих (6-сынып):</strong> Ұлы географиялық ашулардың себептері мен салдарын, әлемдік сауда мен мәдени алмасуға әсерін талдау.</li>
+                        <li><strong>6.2.4.3:</strong> Қысқа тарихи және танымдық мәтіндерден нақты ақпаратты мұғалімнің аз көмегімен түсіну.</li>
+                        <li><strong>5.5.7.1 & 5.2.7.1:</strong> Тақырып аясында құрылымдалған жазбаша тапсырмаларды орындау және сұрақтарға икемді жауап беру.</li>
+                    </ul>
+                </div>
+
+                <div id="startError" class="error-banner">
+                    ⚠️ Саяхатты бастау үшін аты-жөніңізді және сыныбыңызды енгізіңіз!
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="studentName">👤 Оқушының аты-жөні:</label>
+                        <input type="text" id="studentName" class="form-control" placeholder="Мысалы: Әлихан Нұрланұлы">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentClass">🏫 Сыныбы:</label>
+                        <input type="text" id="studentClass" class="form-control" placeholder="Мысалы: 6 «Ә» сынып">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="font-size: 1.15rem; padding: 15px 36px; margin-top: 10px;" onclick="startLesson()">
+                    🚀 Саяхатты бастау
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             1-БӨЛІМ: ҚЫЗЫҒУШЫЛЫҚТЫ ОЯТУ («ТАРИХИ ДЕРЕК ПЕ, ӘЛДЕ ЖАЛҒАН БА?»)
+             ====================================================================== -->
+        <section id="step-1" class="section-card hidden">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">1-БӨЛІМ • ҚЫЗЫҒУШЫЛЫҚТЫ ОЯТУ</span>
+                    <h2 class="section-title">«Тарихи дерек пе, әлде жалған ба?»</h2>
+                </div>
+                <span class="points-badge">Ұпай: 4 балл (әрқайсысы 1 ұпай)</span>
+            </div>
+
+            <p style="margin-bottom: 16px; color: var(--text-muted);">
+                Христофор Колумбтың саяхаты туралы төмендегі 4 тұжырымды мұқият оқып, әрқайсысының <strong>«Тарихи дерек»</strong> немесе <strong>«Жалған»</strong> екенін таңдаңыз:
+            </p>
+
+            <div id="warmupList"></div>
+
+            <div style="margin-top: 16px;">
+                <button class="btn btn-emerald" id="checkWarmupBtn" onclick="checkWarmup()">
+                    ✅ Жауаптарды тексеру
+                </button>
+            </div>
+
+            <div class="nav-controls">
+                <button class="btn btn-outline" onclick="goToStep(0)">⬅️ Алдыңғы</button>
+                <button class="btn btn-primary" onclick="goToStep(2)">Келесі бөлім ➡️</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             2-БӨЛІМ: ТЕОРИЯ (ТАҚЫРЫПТЫҢ НЕГІЗГІ МАЗМҰНЫ)
+             ====================================================================== -->
+        <section id="step-2" class="section-card hidden">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">2-БӨЛІМ • ТЕОРИЯЛЫҚ БЛОК</span>
+                    <h2 class="section-title">Ұлы географиялық ашулар дәуірі (XV–XVII ғғ.)</h2>
+                </div>
+                <span class="points-badge">📚 Оқу материалы</span>
+            </div>
+
+            <p style="margin-bottom: 16px;">
+                <span class="highlight-term">Ұлы географиялық ашулар</span> — XV ғасырдың соңы мен XVII ғасырдың ортасында еуропалық теңізшілердің жаңа құрлықтарды, аралдар мен теңіз жолдарын ашу кезеңі.
+            </p>
+
+            <div class="theory-grid">
+                <div class="info-card">
+                    <h3>🧭 1. Негізгі себептері</h3>
+                    <p>Осман империясының Шығысқа баратын дәстүрлі құрлық жолдарын жауып тастауы. Еуропаға <span class="highlight-term">алтын, күміс</span> және <span class="highlight-blue">дәмдеуіштер (бұрыш, қалампыр)</span> аса қажет болды. Сонымен қатар <span class="highlight-term">компас</span>, астролябия және <span class="highlight-blue">каравелла</span> кемелерінің жасалуы алыс сапарларға жол ашты.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>⛵ 2. Ұлы теңізшілер</h3>
+                    <p><strong>1492 ж.</strong> — <span class="highlight-term">Христофор Колумб</span> Испания туы астында батысқа жүзіп, Америка жағалауына (Багам аралдары, Сан-Сальвадор) жетті.<br>
+                    <strong>1498 ж.</strong> — <span class="highlight-blue">Васко да Гама</span> Африканы айналып өтіп, Үндістанға тікелей теңіз жолын ашты.<br>
+                    <strong>1519–1522 жж.</strong> — <span class="highlight-term">Фернан Магеллан</span> экспедициясы алғаш рет Жер шарын айналып шығып, Жердің шар тәрізді екенін дәлелдеді.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🌍 3. Әлем қалай өзгерді?</h3>
+                    <p>• <span class="highlight-blue">Колумб алмасуы:</span> Еуропа мен Америка арасында өсімдіктер мен жануарлар алмасты. Еуропаға <strong>картоп, жүгері, қызанақ, какао</strong> келсе, Америкаға <strong>жылқы, бидай, қант қамысы</strong> апарылды.<br>
+                    • Сауда орталығы Жерорта теңізінен <span class="highlight-term">Атлант мұхитына</span> ауысты.<br>
+                    • Отарлау (колониялау) саясаты басталып, біртұтас әлемдік нарық қалыптаса бастады.</p>
+                </div>
+            </div>
+
+            <div class="samruk-insight">
+                <div style="font-size: 2rem;">🦅</div>
+                <div>
+                    <strong style="color: #92400E;">«The Samruk» тарихи байланысы:</strong>
+                    <p style="font-size: 0.95rem; margin-top: 4px;">
+                        Аңыз бойынша киелі Самұрық құс бәйтерек басына ұя салып, әлемнің төрт бұрышын шолады. Дәл сол сияқты, Ұлы географиялық ашулар бұрын бір-бірін білмеген құрлықтарды (Еуропа, Азия, Африка, Америка) алғаш рет біртұтас әлемдік кеңістікке біріктірді!
+                    </p>
+                </div>
+            </div>
+
+            <div class="nav-controls">
+                <button class="btn btn-outline" onclick="goToStep(1)">⬅️ Алдыңғы</button>
+                <button class="btn btn-primary" onclick="goToStep(3)">Келесі: Мысалдар ➡️</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             3-БӨЛІМ: МЫСАЛДАР (КЕЗЕҢ-КЕЗЕҢІМЕН ТАЛДАУ)
+             ====================================================================== -->
+        <section id="step-3" class="section-card hidden">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">3-БӨЛІМ • ТАЛДАУ МЫСАЛДАРЫ</span>
+                    <h2 class="section-title">Тарихи сұрақтарды кезең-кезеңімен шешу үлгісі</h2>
+                </div>
+                <span class="points-badge">💡 3 мысал</span>
+            </div>
+
+            <!-- 1-мысал -->
+            <div class="example-box">
+                <h3 style="color: var(--sky-dark); margin-bottom: 8px;">📌 1-мысал: Себеп-салдарлық байланыс</h3>
+                <p><strong>Сұрақ:</strong> Неліктен еуропалықтар XV ғасырдың соңында Үндістан мен Қытайға баратын жаңа теңіз жолдарын іздеуге мәжбүр болды?</p>
+                <button class="btn btn-gold" style="margin-top: 12px; padding: 9px 18px; font-size: 0.9rem;" onclick="toggleExample('ex1', this)">
+                    👁️ Жауабын көрсету
+                </button>
+                <div id="ex1" class="example-steps">
+                    <strong>Шешу жолы (кезең-кезеңімен):</strong>
+                    <ol>
+                        <li><strong>1-кезең (Мәселені анықтау):</strong> Шығыстан келетін дәмдеуіштер мен жібек маталар Еуропада өте қымбат бағаланды.</li>
+                        <li><strong>2-кезең (Кедергіні табу):</strong> Осман империясы Константинопольді басып алып, дәстүрлі сауда жолдарына үлкен баж салығын салды.</li>
+                        <li><strong>3-кезең (Қорытынды жауап):</strong> Делдалдарсыз тікелей сауда жасау және шығынды азайту үшін еуропалықтар мұхит арқылы жаңа жол іздеді.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 2-мысал -->
+            <div class="example-box">
+                <h3 style="color: var(--sky-dark); margin-bottom: 8px;">📌 2-мысал: «Колумб алмасуын» талдау</h3>
+                <p><strong>Сұрақ:</strong> Бүгінде Қазақстанда және Еуропада күнделікті тұтынатын қандай тағамдар Ұлы географиялық ашуларға дейін біздің құрлықта мүлде болмаған?</p>
+                <button class="btn btn-gold" style="margin-top: 12px; padding: 9px 18px; font-size: 0.9rem;" onclick="toggleExample('ex2', this)">
+                    👁️ Жауабын көрсету
+                </button>
+                <div id="ex2" class="example-steps">
+                    <strong>Шешу жолы (кезең-кезеңімен):</strong>
+                    <ol>
+                        <li><strong>1-кезең (Аймақты еске түсіру):</strong> Х. Колумб 1492 жылы Америка құрлығын ашты.</li>
+                        <li><strong>2-кезең (Өсімдіктерді іріктеу):</strong> Американың байырғы тұрғындары (үндістер) өсірген дақылдарды анықтаймыз: картоп, қызанақ, жүгері, күнбағыс, какао.</li>
+                        <li><strong>3-кезең (Қорытынды жауап):</strong> Бұл дақылдар XVI ғасырдан кейін ғана Еуразияға әкелініп, бүкіл әлемнің ас мәзірін өзгертті.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 3-мысал -->
+            <div class="example-box">
+                <h3 style="color: var(--sky-dark); margin-bottom: 8px;">📌 3-мысал: Ғылыми жаңалықтар дәлелі</h3>
+                <p><strong>Сұрақ:</strong> Фернан Магеллан экспедициясының (1519–1522 жж.) география ғылымы үшін басты маңызы қандай болды?</p>
+                <button class="btn btn-gold" style="margin-top: 12px; padding: 9px 18px; font-size: 0.9rem;" onclick="toggleExample('ex3', this)">
+                    👁️ Жауабын көрсету
+                </button>
+                <div id="ex3" class="example-steps">
+                    <strong>Шешу жолы (кезең-кезеңімен):</strong>
+                    <ol>
+                        <li><strong>1-кезең (Бағытты бақылау):</strong> Экспедиция Испаниядан үнемі батысқа қарай жүзіп, Атлант және Тынық мұхиттарын кесіп өтті.</li>
+                        <li><strong>2-кезең (Нәтижені тіркеу):</strong> Тірі қалған жалғыз кеме («Виктория») шығыс жақтан қайтадан Испанияға оралды.</li>
+                        <li><strong>3-кезең (Қорытынды жауап):</strong> Бұл саяхат Жердің шар тәрізді екенін және дүниежүзілік мұхиттардың біртұтас екенін іс жүзінде дәлелдеді.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="nav-controls">
+                <button class="btn btn-outline" onclick="goToStep(2)">⬅️ Алдыңғы</button>
+                <button class="btn btn-primary" onclick="goToStep(4)">Келесі: Интерактивті тапсырмалар ➡️</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             4-БӨЛІМ: ИНТЕРАКТИВТІ ТАПСЫРМАЛАР (7 ТҮРЛІ ТАПСЫРМА)
+             ====================================================================== -->
+        <section id="step-4" class="section-card hidden">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">4-БӨЛІМ • ПРАКТИКАЛЫҚ ТАПСЫРМАЛАР</span>
+                    <h2 class="section-title">Интерактивті 7 тапсырманы орындаңыз</h2>
+                </div>
+                <span class="points-badge">Ұпай: 15 балл</span>
+            </div>
+
+            <!-- 1-тапсырма: Бір дұрыс жауапты тест -->
+            <div class="task-container" id="task-card-t1">
+                <div class="task-header">
+                    <span class="task-badge">Тапсырма 1 / 7 • Бір дұрыс жауапты тест</span>
+                    <span class="points-badge">2 ұпай</span>
+                </div>
+                <div class="task-question">1. 1498 жылы Африканың оңтүстігін айналып өтіп, Үндістанға (Каликут портына) теңіз жолын ашқан португал саяхатшысы кім?</div>
+                <label class="option-label"><input type="radio" name="t1" value="a"> А) Америго Веспуччи</label>
+                <label class="option-label"><input type="radio" name="t1" value="b"> Ә) Васко да Гама</label>
+                <label class="option-label"><input type="radio" name="t1" value="c"> Б) Бартоломеу Диаш</label>
+                <label class="option-label"><input type="radio" name="t1" value="d"> В) Фернан Магеллан</label>
+                <div class="feedback-box" id="fb-t1"></div>
+            </div>
+
+            <!-- 2-тапсырма: Бірнеше дұрыс жауапты тапсырма -->
+            <div class="task-container" id="task-card-t2">
+                <div class="task-header">
+                    <span class="task-badge">Тапсырма 2 / 7 • Бірнеше дұрыс жауапты таңдау</span>
+                    <span class="points-badge">2 ұпай</span>
+                </div>
+                <div class="task-question">2. Ұлы географиялық ашулардың жүзеге асуына мүмкіндік берген жаңа техникалық құралдар мен кеме түрін белгілеңіз (2 дұрыс жауап):</div>
+                <label class="option-label"><input type="checkbox" name="t2" value="a"> А) Компас және астролябия</label>
+                <label class="option-label"><input type="checkbox" name="t2" value="b"> Ә) Бу қозғалтқышты пароход</label>
+                <label class="option-label"><input type="checkbox" name="t2" value="c"> Б) Желкенді «Каравелла» кемесі</label>
+                <label class="option-label"><input type="checkbox" name="t2" value="d"> В) Теміржол және телеграф</label>
+                <div class="feedback-box" id="fb-t2"></div>
+            </div>
+
+            <!-- 3-тапсырма: Сәйкестендіру -->
+            <div class="task-container" id="task-card-t3">
+                <div class="task-header">
+                    <span class="task-badge">Тапсырма 3 / 7 • Сәйкестендіру</span>
+                    <span class="points-badge">3 ұпай</span>
+                </div>
+                <div class="task-question">3. Саяхатшыларды олардың тарихи жетістіктерімен дұрыс сәйкестендіріңіз:</div>
+                <div class="match-row">
+                    <span><strong>1) Христофор Колумб</strong></span>
+                    <select id="t3_1" class="match-select">
+                        <option value="">-- Таңдаңыз --</option>
+                        <option value="earth">Алғаш рет Жер шарын айналып шықты</option>
+                        <option value="america">1492 жылы Америка жағалауын ашты</option>
+                        <option value="name">Жаңа құрлықтың «Жаңа Дүние» екенін дәлелдеді</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span><strong>2) Фернан Магеллан</strong></span>
+                    <select id="t3_2" class="match-select">
+                        <option value="">-- Таңдаңыз --</option>
+                        <option value="earth">Алғаш рет Жер шарын айналып шықты</option>
+                        <option value="america">1492 жылы Америка жағалауын ашты</option>
+                        <option value="name">Жаңа құрлықтың «Жаңа Дүние» екенін дәлелдеді</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span><strong>3) Америго Веспуччи</strong></span>
+                    <select id="t3_3" class="match-select">
+                        <option value="">-- Таңдаңыз --</option>
+                        <option value="earth">Алғаш рет Жер шарын айналып шықты</option>
+                        <option value="america">1492 жылы Америка жағалауын ашты</option>
+                        <option value="name">Жаңа құрлықтың «Жаңа Дүние» екенін дәлелдеді</option>
+                    </select>
+                </div>
+                <div class="feedback-box" id="fb-t3"></div>
+            </div>
+
+            <!-- 4-тапсырма: Бос орынды толтыру -->
+            <div class="task-container" id="task-card-t4">
+                <div class="task-header">
+                    <span class="task-badge">Тапсырма 4 / 7 • Бос орынды толтыру</span>
+                    <span class="points-badge">2 ұпай</span>
+                </div>
+                <div class="task-question">4. Сөйлемдегі бос орындарға тиісті тарихи сөздерді жазыңыз (Көмекші сөздер: <em>Атлант, дәмдеуіштер</em>):</div>
+                <p style="background: white; padding: 14px; border-radius: 10px; border: 1px solid var(--border-color); line-height: 2;">
+                    Еуропалық көпестер Шығыстан алтын мен қымбат
+                    <input type="text" id="t4_1" class="inline-input" placeholder="1-сөзді жазыңыз">
+                    әкелуді көздеді. Ұлы географиялық ашулардан кейін басты сауда жолдары Жерорта теңізінен
+                    <input type="text" id="t4_2" class="inline-input" placeholder="2-сөзді жазыңыз">
+                    мұхитына ауысты.
+                </p>
+                <div class="feedback-box" id="fb-t4"></div>
+            </div>
+
+            <!-- 5-тапсырма: Дұрыс / Бұрыс -->
+            <div class="task-container" id="task-card-t5">
+                <div class="task-header">
+                    <span class="task-badge">Тапсырма 5 / 7 • Дұрыс / Бұрыс</span>
+                    <span class="points-badge">2 ұпай</span>
+                </div>
+                <div class="task-question">5. Төмендегі пікірлердің «Дұрыс» немесе «Бұрыс» екенін анықтаңыз:</div>
+                <div class="tf-row">
+                    <span>А) «Колумб алмасуы» нәтижесінде Еуропаға картоп пен жүгері әкелінді.</span>
+                    <div class="tf-buttons">
+                        <button type="button" class="tf-btn" id="t5_1_true" onclick="selectTF('t5_1', true)">Дұрыс</button>
+                        <button type="button" class="tf-btn" id="t5_1_false" onclick="selectTF('t5_1', false)">Бұрыс</button>
+                    </div>
+                </div>
+                <div class="tf-row">
+                    <span>Ә) Ұлы географиялық ашулар кезінде Испания мен Португалия теңіздегі басты қарсыластар болды.</span>
+                    <div class="tf-buttons">
+                        <button type="button" class="tf-btn" id="t5_2_true" onclick="selectTF('t5_2', true)">Дұрыс</button>
+                        <button type="button" class="tf-btn" id="t5_2_false" onclick="selectTF('t5_2', false)">Бұрыс</button>
+                    </div>
+                </div>
+                <div class="feedback-box" id="fb-t5"></div>
+            </div>
+
+            <!-- 6-тапсырма: Ретін анықтау -->
+            <div class="task-container" id="task-card-t6">
+                <div class="task-header">
+                    <span class="task-badge">Тапсырма 6 / 7 • Хронологиялық ретін анықтау</span>
+                    <span class="points-badge">2 ұпай</span>
+                </div>
+                <div class="task-question">6. Оқиғаларды ертеден кейінге қарай (хронологиялық ретпен) орналастырыңыз (⬆️ ⬇️ батырмаларын қолданыңыз):</div>
+                <div id="orderList"></div>
+                <div class="feedback-box" id="fb-t6"></div>
+            </div>
+
+            <!-- 7-тапсырма: Өмірмен байланысты тақырыптық жағдаят -->
+            <div class="task-container" id="task-card-t7">
+                <div class="task-header">
+                    <span class="task-badge">Тапсырма 7 / 7 • Өмірмен байланыс (Case Study)</span>
+                    <span class="points-badge">2 ұпай</span>
+                </div>
+                <div class="task-question">
+                    7. <strong>Жағдаят:</strong> Бүгінде біз сүйіп жейтін шоколадтың негізі — какао бұршақтары, ал сүйікті тағамдарымыздың құрамында картоп пен қызанақ бар. Осы өнімдердің біздің дастарханымызға келуі қандай тарихи құбылыстың нәтижесі?
+                </div>
+                <label class="option-label"><input type="radio" name="t7" value="a"> А) Ұлы Жібек жолының жабылуының</label>
+                <label class="option-label"><input type="radio" name="t7" value="b"> Ә) Ескі Дүние мен Жаңа Дүние арасындағы «Колумб алмасуының»</label>
+                <label class="option-label"><input type="radio" name="t7" value="c"> Б) Тек Үндістанмен жасалған сауданың</label>
+                <div class="feedback-box" id="fb-t7"></div>
+            </div>
+
+            <div style="margin-top: 16px;">
+                <button class="btn btn-emerald" id="checkPracticeBtn" onclick="checkPracticeTasks()">
+                    ✅ Барлық 7 тапсырманы тексеру
+                </button>
+            </div>
+
+            <div class="nav-controls">
+                <button class="btn btn-outline" onclick="goToStep(3)">⬅️ Алдыңғы</button>
+                <button class="btn btn-primary" onclick="goToStep(5)">Келесі: Бекіту бөлімі ➡️</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             5-БӨЛІМ: БЕКІТУ (3 КҮРДЕЛІРЕК ҚОРЫТЫНДЫ ТАПСЫРМА)
+             ====================================================================== -->
+        <section id="step-5" class="section-card hidden">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">5-БӨЛІМ • БІЛІМДІ БЕКІТУ</span>
+                    <h2 class="section-title">Қорытынды 3 тапсырма (Жоғары деңгей)</h2>
+                </div>
+                <span class="points-badge">Ұпай: 6 балл (әрқайсысы 2 ұпай)</span>
+            </div>
+
+            <!-- Бекіту 1 -->
+            <div class="task-container" id="task-card-c1">
+                <div class="task-header">
+                    <span class="task-badge">Бекіту 1 / 3 • Талдау сұрағы</span>
+                    <span class="points-badge">2 ұпай</span>
+                </div>
+                <div class="task-question">1. Ұлы географиялық ашулардың Еуропа экономикасына тигізген «бағалар төңкерісі» деген салдары нені білдіреді?</div>
+                <label class="option-label"><input type="radio" name="c1" value="a"> А) Америкадан көп мөлшерде алтын мен күміс әкелінуінен ақша құнсызданып, азық-түлік бағасы күрт қымбаттады</label>
+                <label class="option-label"><input type="radio" name="c1" value="b"> Ә) Еуропада барлық тауарлар тегін таратыла бастады</label>
+                <label class="option-label"><input type="radio" name="c1" value="c"> Б) Алтын мен күміс мүлде қолданыстан шығып қалды</label>
+                <div class="feedback-box" id="fb-c1"></div>
+            </div>
+
+            <!-- Бекіту 2 -->
+            <div class="task-container" id="task-card-c2">
+                <div class="task-header">
+                    <span class="task-badge">Бекіту 2 / 3 • Дерекпен жұмыс (6.2.4.3)</span>
+                    <span class="points-badge">2 ұпай</span>
+                </div>
+                <div class="task-question">
+                    2. Мәтінді оқыңыз: <em>«1494 жылы Испания мен Португалия Рим Папасының араласуымен Тордесильяс келісіміне қол қойып, әлемдік мұхиттар мен жаңа ашылған жерлерді өзара бөлісіп алды»</em>. Бұл дерек қандай үрдістің басталғанын көрсетеді?
+                </div>
+                <label class="option-label"><input type="radio" name="c2" value="a"> А) Дүниежүзін отарлау (колониялау) және ықпал ету аймақтарына бөлудің басталуын</label>
+                <label class="option-label"><input type="radio" name="c2" value="b"> Ә) Барлық елдердің бейбіт түрде шекараларын жоюын</label>
+                <label class="option-label"><input type="radio" name="c2" value="c"> Б) Теңіз саяхаттарына тыйым салынуын</label>
+                <div class="feedback-box" id="fb-c2"></div>
+            </div>
+
+            <!-- Бекіту 3 -->
+            <div class="task-container" id="task-card-c3">
+                <div class="task-header">
+                    <span class="task-badge">Бекіту 3 / 3 • Салыстыру және жіктеу</span>
+                    <span class="points-badge">2 ұпай</span>
+                </div>
+                <div class="task-question">3. Жаңа Дүниеге (Америкаға) Еуропадан апарылған жануарлар мен өсімдіктерді таңдаңыз (2 дұрыс жауап):</div>
+                <label class="option-label"><input type="checkbox" name="c3" value="a"> А) Жылқы және ірі қара мал</label>
+                <label class="option-label"><input type="checkbox" name="c3" value="b"> Ә) Картоп және күнбағыс</label>
+                <label class="option-label"><input type="checkbox" name="c3" value="c"> Б) Бидай және қант қамысы</label>
+                <label class="option-label"><input type="checkbox" name="c3" value="d"> В) Какао және қызанақ</label>
+                <div class="feedback-box" id="fb-c3"></div>
+            </div>
+
+            <div style="margin-top: 16px;">
+                <button class="btn btn-emerald" id="checkConsolidationBtn" onclick="checkConsolidationTasks()">
+                    ✅ Бекіту тапсырмаларын тексеру
+                </button>
+            </div>
+
+            <div class="nav-controls">
+                <button class="btn btn-outline" onclick="goToStep(4)">⬅️ Алдыңғы</button>
+                <button class="btn btn-primary" onclick="goToStep(6)">Келесі: Өзін-өзі бағалау ➡️</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             6-БӨЛІМ: ӨЗІН-ӨЗІ БАҒАЛАУ (РЕФЛЕКСИЯ)
+             ====================================================================== -->
+        <section id="step-6" class="section-card hidden">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">6-БӨЛІМ • ӨЗІН-ӨЗІ БАҒАЛАУ</span>
+                    <h2 class="section-title">Бүгінгі сабақ бойынша өз ойыңды білдір</h2>
+                </div>
+                <span class="points-badge">💬 Рефлексия</span>
+            </div>
+
+            <h3 style="margin-bottom: 10px; color: var(--sky-dark);">1. Сабақ тақырыбын қаншалықты түсіндіңіз?</h3>
+            <div class="reflection-grid" id="understandingGroup">
+                <div class="reflection-card" onclick="selectReflection('understanding', 'Түсіндім', this)">
+                    <div style="font-size: 2rem;">🌟</div>
+                    <strong>Түсіндім</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Барлық ақпарат анық әрі түсінікті болды</p>
+                </div>
+                <div class="reflection-card" onclick="selectReflection('understanding', 'Сұрағым бар', this)">
+                    <div style="font-size: 2rem;">🤔</div>
+                    <strong>Сұрағым бар</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Кейбір тұстарды қосымша сұрағым келеді</p>
+                </div>
+                <div class="reflection-card" onclick="selectReflection('understanding', 'Түсінбедім', this)">
+                    <div style="font-size: 2rem;">📖</div>
+                    <strong>Түсінбедім</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Тақырыпты қайта оқып шығуым керек</p>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 10px; color: var(--sky-dark);">2. Өз жұмысыңызды қалай бағалайсыз?</h3>
+            <div class="reflection-grid" id="qualityGroup">
+                <div class="reflection-card" onclick="selectReflection('quality', 'Өте жақсы', this)">
+                    <div style="font-size: 2rem;">🏆</div>
+                    <strong>Өте жақсы</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Белсенді қатыстым, мұқият орындадым</p>
+                </div>
+                <div class="reflection-card" onclick="selectReflection('quality', 'Жақсы', this)">
+                    <div style="font-size: 2rem;">👍</div>
+                    <strong>Жақсы</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Көп тапсырманы дұрыс орындадым</p>
+                </div>
+                <div class="reflection-card" onclick="selectReflection('quality', 'Толықтыруым керек', this)">
+                    <div style="font-size: 2rem;">✍️</div>
+                    <strong>Толықтыруым керек</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Қателіктеріммен жұмыс істеуім қажет</p>
+                </div>
+            </div>
+
+            <div class="nav-controls">
+                <button class="btn btn-outline" onclick="goToStep(5)">⬅️ Алдыңғы</button>
+                <button class="btn btn-gold" style="font-size: 1.1rem;" onclick="finishLesson()">
+                    🏁 Сабақты аяқтау және Нәтижені көру
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             7-БӨЛІМ: ҚОРЫТЫНДЫ НӘТИЖЕ КАРТОЧКАСЫ ЖӘНЕ ҚАТЕМЕН ЖҰМЫС
+             ====================================================================== -->
+        <section id="step-7" class="section-card hidden">
+            <div class="certificate-card" id="resultCertificate">
+                <!-- Домбыра және Шаңырақ сәндік белгішелері -->
+                <div style="display: flex; justify-content: center; gap: 16px; margin-bottom: 10px;">
+                    <span style="font-size: 2rem;">🦅</span>
+                    <span style="font-size: 2rem;">🏛️</span>
+                    <span style="font-size: 2rem;">🧭</span>
+                </div>
+                <span class="section-tag">«THE SAMRUK» ЖЕТІСТІК СЕРТИФИКАТЫ</span>
+                <h2 style="font-size: 1.6rem; color: var(--sky-dark); margin-top: 10px;">
+                    Сабақ қорытындысы
+                </h2>
+                <p style="font-size: 1.15rem; margin-top: 8px;">
+                    Оқушы: <strong id="resStudentName" style="color: var(--sky-dark);"></strong> |
+                    Сыныбы: <strong id="resStudentClass" style="color: var(--sky-dark);"></strong>
+                </p>
+                <p style="font-size: 0.92rem; color: var(--text-muted);">
+                    Тақырып: «Ұлы географиялық ашулар әлемді қалай өзгертті?» • Жұмсалған уақыт: <strong id="resTimeSpent"></strong>
+                </p>
+
+                <div class="score-circle">
+                    <span class="score-percent" id="resPercent">0%</span>
+                    <span class="score-raw" id="resScoreText">0 / 25 ұпай</span>
+                </div>
+
+                <div id="resLevelBanner" class="level-banner"></div>
+
+                <div style="max-width: 550px; margin: 14px auto; background: white; padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); font-size: 0.95rem;">
+                    <strong>Өзін-өзі бағалау нәтижесі:</strong>
+                    <span id="resReflectionText" style="color: var(--sky-dark); font-weight: 700;">Таңдалмаған</span>
+                </div>
+
+                <div class="no-print" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px;">
+                    <button class="btn btn-danger" id="btnMistakes" onclick="toggleMistakesPanel()">
+                        🔍 Қатемен жұмыс (<span id="mistakeCountBadge">0</span>)
+                    </button>
+                    <button class="btn btn-primary" onclick="window.print()">
+                        🖨️ Нәтижені басып шығару
+                    </button>
+                    <button class="btn btn-outline" onclick="restartLesson()">
+                        🔄 Тапсырманы қайта бастау
+                    </button>
+                </div>
+            </div>
+
+            <!-- ҚАТЕМЕН ЖҰМЫС ПАНЕЛІ -->
+            <div id="mistakesPanel" class="hidden" style="margin-top: 28px;">
+                <div class="section-header">
+                    <div>
+                        <span class="section-tag" style="background: var(--red-light); color: #991B1B; border-color: #FCA5A5;">ҚАТЕМЕН ЖҰМЫС БӨЛІМІ</span>
+                        <h3 class="section-title">Қате орындалған тапсырмаларды талдау және қайта орындау</h3>
+                    </div>
+                </div>
+                <div id="mistakesContainer"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align: center; padding: 18px; color: var(--text-muted); font-size: 0.85rem;">
+        © 2026 «The Samruk» білім беру платформасы • Дүниежүзі тарихы, 6-сынып • Автономды HTML қосымша
+    </footer>
+
+    <!-- ==========================================================================
+         JAVASCRIPT ЛОГИКАСЫ (БАРЛЫҚ ДҰРЫС ЖАУАПТАР, ТЕКСЕРУ, ТАЙМЕР, ҚАТЕМЕН ЖҰМЫС)
+         ========================================================================== -->
+    <script>
+        /* ========================================================================
+           1. ДЕРЕКТЕР МЕН ДҰРЫС ЖАУАПТАР БАЗАСЫ (АЛДЫН АЛА АНЫҚТАЛҒАН)
+           ======================================================================== */
+        const APP_STATE = {
+            studentName: '',
+            studentClass: '',
+            currentStep: 0,
+            totalSteps: 7,
+            secondsElapsed: 0,
+            timerInterval: null,
+            understanding: 'Таңдалмады',
+            quality: 'Таңдалмады',
+            scores: {
+                warmup: 0,
+                practice: 0,
+                consolidation: 0
+            },
+            maxTotalScore: 25, // 4 (Қызығушылық) + 15 (7 тапсырма) + 6 (Бекіту) = 25 ұпай
+            tfAnswers: {
+                t5_1: null,
+                t5_2: null
+            },
+            orderItems: [
+                { id: 'ord2', text: 'Васко да Гаманың Үндістанға теңіз жолын ашуы (1498 ж.)', correctIndex: 1 },
+                { id: 'ord3', text: 'Фернан Магеллан экспедициясының Жер шарын айналуы (1519–1522 жж.)', correctIndex: 2 },
+                { id: 'ord1', text: 'Христофор Колумбтың Америка жағалауына жетуі (1492 ж.)', correctIndex: 0 }
+            ],
+            mistakesList: []
+        };
+
+        // 1-бөлім: Қызығушылықты ояту деректері
+        const WARMUP_DATA = [
+            {
+                id: 'w1',
+                statement: '1. Колумб кемелерінің ішіндегі ең ірісі – «Санта-Мария» деп аталды.',
+                correct: true,
+                explanation: 'Дұрыс! Колумбтың үш кемесі болды: «Санта-Мария» (ең ірі флагман кеме), «Пинта» және «Нинья».'
+            },
+            {
+                id: 'w2',
+                statement: '2. Колумб алғаш ашқан жер – Сан-Сальвадор аралы болды.',
+                correct: true,
+                explanation: 'Дұрыс! 1492 жылы 12 қазанда Колумб Багам аралдарындағы аралға түсіп, оны «Сан-Сальвадор» (Құтқарушы) деп атады.'
+            },
+            {
+                id: 'w3',
+                statement: '3. Ұлы географиялық ашулардың басты мақсаттарының бірі – жаңа сауда жолдарын ашу еді.',
+                correct: true,
+                explanation: 'Дұрыс! Шығыс елдерімен (Үндістан, Қытай) тікелей сауда жасау үшін жаңа теңіз жолдары қажет болды.'
+            },
+            {
+                id: 'w4',
+                statement: '4. Колумб жаңа жерді ашқанда, оны Үндістан деп ойлады.',
+                correct: true,
+                explanation: 'Дұрыс! Сондықтан ол жергілікті тұрғындарды «үндістер» деп атап кетті.'
+            }
+        ];
+
+        const warmupUserSelections = { w1: null, w2: null, w3: null, w4: null };
+
+        /* ========================================================================
+           2. БЕТ ЖҮКТЕЛГЕНДЕ БАСТАПҚЫ ЭЛЕМЕНТТЕРДІ ҚҰРУ
+           ======================================================================== */
+        window.onload = function () {
+            renderWarmupItems();
+            renderOrderList();
+            updateHUD();
+        };
+
+        function renderWarmupItems() {
+            const container = document.getElementById('warmupList');
+            container.innerHTML = '';
+            WARMUP_DATA.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'task-container';
+                div.id = 'card-' + item.id;
+                div.style.padding = '14px 18px';
+                div.style.marginBottom = '12px';
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <span style="font-weight:700; font-size:1rem; flex:1;">${item.statement}</span>
+                        <div class="tf-buttons">
+                            <button type="button" class="tf-btn" id="${item.id}_true" onclick="selectWarmup('${item.id}', true)">📜 Тарихи дерек</button>
+                            <button type="button" class="tf-btn" id="${item.id}_false" onclick="selectWarmup('${item.id}', false)">❌ Жалған</button>
+                        </div>
+                    </div>
+                    <div class="feedback-box" id="fb-${item.id}"></div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function selectWarmup(id, val) {
+            warmupUserSelections[id] = val;
+            document.getElementById(id + '_true').className = val === true ? 'tf-btn active-true' : 'tf-btn';
+            document.getElementById(id + '_false').className = val === false ? 'tf-btn active-false' : 'tf-btn';
+        }
+
+        function renderOrderList() {
+            const container = document.getElementById('orderList');
+            container.innerHTML = '';
+            APP_STATE.orderItems.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = 'order-row';
+                row.innerHTML = `
+                    <span><strong>${idx + 1}.</strong> ${item.text}</span>
+                    <div class="order-controls">
+                        <button type="button" class="order-btn" title="Жоғары" onclick="moveOrderItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>⬆️</button>
+                        <button type="button" class="order-btn" title="Төмен" onclick="moveOrderItem(${idx}, 1)" ${idx === APP_STATE.orderItems.length - 1 ? 'disabled' : ''}>⬇️</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function moveOrderItem(index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= APP_STATE.orderItems.length) return;
+            const temp = APP_STATE.orderItems[index];
+            APP_STATE.orderItems[index] = APP_STATE.orderItems[targetIndex];
+            APP_STATE.orderItems[targetIndex] = temp;
+            renderOrderList();
+        }
+
+        function selectTF(key, val) {
+            APP_STATE.tfAnswers[key] = val;
+            document.getElementById(key + '_true').className = val === true ? 'tf-btn active-true' : 'tf-btn';
+            document.getElementById(key + '_false').className = val === false ? 'tf-btn active-false' : 'tf-btn';
+        }
+
+        /* ========================================================================
+           3. НАВИГАЦИЯ, ТАЙМЕР ЖӘНЕ ПРОГРЕСС ЖОЛАҒЫ
+           ======================================================================== */
+        function startLesson() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            const classInput = document.getElementById('studentClass').value.trim();
+            const errBox = document.getElementById('startError');
+
+            if (!nameInput || !classInput) {
+                errBox.style.display = 'block';
+                return;
+            }
+            errBox.style.display = 'none';
+            APP_STATE.studentName = nameInput;
+            APP_STATE.studentClass = classInput;
+
+            if (!APP_STATE.timerInterval) {
+                APP_STATE.timerInterval = setInterval(() => {
+                    APP_STATE.secondsElapsed++;
+                    document.getElementById('timerDisplay').textContent = formatTime(APP_STATE.secondsElapsed);
+                }, 1000);
+            }
+            goToStep(1);
+        }
+
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function goToStep(stepNum) {
+            for (let i = 0; i <= APP_STATE.totalSteps; i++) {
+                const el = document.getElementById('step-' + i);
+                if (el) el.classList.add('hidden');
+            }
+            const target = document.getElementById('step-' + stepNum);
+            if (target) {
+                target.classList.remove('hidden');
+                APP_STATE.currentStep = stepNum;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            updateHUD();
+        }
+
+        function updateHUD() {
+            const stepNames = [
+                'Кіріспе',
+                '1-бөлім: Қызығушылық',
+                '2-бөлім: Теория',
+                '3-бөлім: Мысалдар',
+                '4-бөлім: 7 тапсырма',
+                '5-бөлім: Бекіту',
+                '6-бөлім: Өзін-өзі бағалау',
+                'Қорытынды нәтиже'
+            ];
+            document.getElementById('stepIndicator').textContent = stepNames[APP_STATE.currentStep] || '';
+            const percent = Math.round((APP_STATE.currentStep / APP_STATE.totalSteps) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+
+            const total = APP_STATE.scores.warmup + APP_STATE.scores.practice + APP_STATE.scores.consolidation;
+            document.getElementById('liveScoreDisplay').textContent = total;
+        }
+
+        function toggleExample(id, btn) {
+            const box = document.getElementById(id);
+            if (box.style.display === 'block') {
+                box.style.display = 'none';
+                btn.innerHTML = '👁️ Жауабын көрсету';
+            } else {
+                box.style.display = 'block';
+                btn.innerHTML = '🙈 Жауабын жасыру';
+            }
+        }
+
+        /* ========================================================================
+           4. ТАПСЫРМАЛАРДЫ ТЕКСЕРУ ФУНКЦИЯЛАРЫ (ТҮСПЕН БЕЛГІЛЕУ + ТҮСІНДІРМЕ)
+           ======================================================================== */
+        function setFeedback(cardId, fbId, isCorrect, message) {
+            const card = document.getElementById(cardId);
+            const fb = document.getElementById(fbId);
+            card.classList.remove('correct-box', 'wrong-box');
+            fb.classList.remove('feedback-correct', 'feedback-wrong');
+
+            if (isCorrect) {
+                card.classList.add('correct-box');
+                fb.classList.add('feedback-correct');
+                fb.innerHTML = '✅ Дұрыс! ' + message;
+            } else {
+                card.classList.add('wrong-box');
+                fb.classList.add('feedback-wrong');
+                fb.innerHTML = '❌ Қате! ' + message;
+            }
+            fb.style.display = 'block';
+        }
+
+        // 1-бөлімді тексеру
+        function checkWarmup() {
+            let score = 0;
+            WARMUP_DATA.forEach(item => {
+                const userVal = warmupUserSelections[item.id];
+                const isCorrect = userVal === item.correct;
+                if (isCorrect) score += 1;
+                setFeedback('card-' + item.id, 'fb-' + item.id, isCorrect, item.explanation);
+            });
+            APP_STATE.scores.warmup = score;
+            updateHUD();
+        }
+
+        // 4-бөлім: 7 тапсырманы тексеру
+        function checkPracticeTasks() {
+            let score = 0;
+
+            // T1 (2 ұпай)
+            const t1 = document.querySelector('input[name="t1"]:checked');
+            const t1Ok = t1 && t1.value === 'b';
+            if (t1Ok) score += 2;
+            setFeedback('task-card-t1', 'fb-t1', t1Ok,
+                t1Ok ? 'Васко да Гама 1498 жылы Африканы айналып Үндістанға жетті.'
+                     : 'Дұрыс жауап: Ә) Васко да Гама. Ол 1498 жылы Үндістанға баратын теңіз жолын ашты.');
+
+            // T2 (2 ұпай)
+            const t2Checked = Array.from(document.querySelectorAll('input[name="t2"]:checked')).map(el => el.value);
+            const t2Ok = t2Checked.length === 2 && t2Checked.includes('a') && t2Checked.includes('c');
+            if (t2Ok) score += 2;
+            setFeedback('task-card-t2', 'fb-t2', t2Ok,
+                t2Ok ? 'Компас, астролябия және желкенді каравелла мұхитта жүзуге мүмкіндік берді.'
+                     : 'Дұрыс жауаптар: А) Компас және астролябия, Б) Желкенді «Каравелла» кемесі (пароход пен теміржол XIX ғасырда пайда болды).');
+
+            // T3 (3 ұпай)
+            const m1 = document.getElementById('t3_1').value === 'america';
+            const m2 = document.getElementById('t3_2').value === 'earth';
+            const m3 = document.getElementById('t3_3').value === 'name';
+            const t3Points = (m1 ? 1 : 0) + (m2 ? 1 : 0) + (m3 ? 1 : 0);
+            const t3Ok = t3Points === 3;
+            score += t3Points;
+            setFeedback('task-card-t3', 'fb-t3', t3Ok,
+                t3Ok ? 'Барлық саяхатшылар дұрыс сәйкестендірілді!'
+                     : 'Дұрыс сәйкестік: Колумб — 1492 ж. Американы ашты; Магеллан — Жер шарын айналды; Америго Веспуччи — «Жаңа Дүние» екенін дәлелдеді.');
+
+            // T4 (2 ұпай)
+            const w1 = document.getElementById('t4_1').value.trim().toLowerCase();
+            const w2 = document.getElementById('t4_2').value.trim().toLowerCase();
+            const w1Ok = w1.includes('дәмдеуіш');
+            const w2Ok = w2.includes('атлант');
+            const t4Points = (w1Ok ? 1 : 0) + (w2Ok ? 1 : 0);
+            const t4Ok = t4Points === 2;
+            score += t4Points;
+            setFeedback('task-card-t4', 'fb-t4', t4Ok,
+                t4Ok ? 'Бос орындар «дәмдеуіштер» және «Атлант» сөздерімен дұрыс толтырылды.'
+                     : 'Дұрыс сөздер: 1) дәмдеуіштер, 2) Атлант мұхиты.');
+
+            // T5 (2 ұпай)
+            const tf1Ok = APP_STATE.tfAnswers.t5_1 === true;
+            const tf2Ok = APP_STATE.tfAnswers.t5_2 === true;
+            const t5Points = (tf1Ok ? 1 : 0) + (tf2Ok ? 1 : 0);
+            const t5Ok = t5Points === 2;
+            score += t5Points;
+            setFeedback('task-card-t5', 'fb-t5', t5Ok,
+                t5Ok ? 'Екі тұжырым да дұрыс анықталды!'
+                     : 'Екі тұжырым да Дұрыс: картоп пен жүгері Америкадан келді, ал Испания мен Португалия басты теңіз державалары болды.');
+
+            // T6 (2 ұпай)
+            const isOrderCorrect =
+                APP_STATE.orderItems[0].id === 'ord1' &&
+                APP_STATE.orderItems[1].id === 'ord2' &&
+                APP_STATE.orderItems[2].id === 'ord3';
+            if (isOrderCorrect) score += 2;
+            setFeedback('task-card-t6', 'fb-t6', isOrderCorrect,
+                isOrderCorrect ? 'Хронологиялық реттілік өте дұрыс: 1492 ж. → 1498 ж. → 1519–1522 жж.'
+                               : 'Дұрыс реті: 1) Колумб (1492 ж.), 2) Васко да Гама (1498 ж.), 3) Магеллан (1519–1522 жж.).');
+
+            // T7 (2 ұпай)
+            const t7 = document.querySelector('input[name="t7"]:checked');
+            const t7Ok = t7 && t7.value === 'b';
+            if (t7Ok) score += 2;
+            setFeedback('task-card-t7', 'fb-t7', t7Ok,
+                t7Ok ? 'Иә! Какао, картоп, қызанақ «Колумб алмасуы» арқылы Америкадан Еуразияға келді.'
+                     : 'Дұрыс жауап: Ә) Ескі Дүние мен Жаңа Дүние арасындағы «Колумб алмасуының» нәтижесі.');
+
+            APP_STATE.scores.practice = score;
+            updateHUD();
+        }
+
+        // 5-бөлім: Бекіту тапсырмаларын тексеру
+        function checkConsolidationTasks() {
+            let score = 0;
+
+            // C1 (2 ұпай)
+            const c1 = document.querySelector('input[name="c1"]:checked');
+            const c1Ok = c1 && c1.value === 'a';
+            if (c1Ok) score += 2;
+            setFeedback('task-card-c1', 'fb-c1', c1Ok,
+                c1Ok ? 'Алтын мен күмістің көптеп құйылуы бағалы металдарды арзандатып, тауар бағасын өсірді.'
+                     : 'Дұрыс жауап: А) Америкадан көп мөлшерде алтын мен күміс әкелінуінен ақша құнсызданып, баға қымбаттады.');
+
+            // C2 (2 ұпай)
+            const c2 = document.querySelector('input[name="c2"]:checked');
+            const c2Ok = c2 && c2.value === 'a';
+            if (c2Ok) score += 2;
+            setFeedback('task-card-c2', 'fb-c2', c2Ok,
+                c2Ok ? 'Тордесильяс келісімі әлемді отарлық иеліктерге бөлудің алғашқы қадамы болды.'
+                     : 'Дұрыс жауап: А) Дүниежүзін отарлау (колониялау) және ықпал ету аймақтарына бөлудің басталуы.');
+
+            // C3 (2 ұпай)
+            const c3Checked = Array.from(document.querySelectorAll('input[name="c3"]:checked')).map(el => el.value);
+            const c3Ok = c3Checked.length === 2 && c3Checked.includes('a') && c3Checked.includes('c');
+            if (c3Ok) score += 2;
+            setFeedback('task-card-c3', 'fb-c3', c3Ok,
+                c3Ok ? 'Жылқы, ірі қара, бидай мен қант қамысы Еуропадан Америкаға апарылды.'
+                     : 'Дұрыс жауаптар: А) Жылқы және ірі қара мал, Б) Бидай және қант қамысы (картоп пен какао Американың өзінде өскен).');
+
+            APP_STATE.scores.consolidation = score;
+            updateHUD();
+        }
+
+        /* ========================================================================
+           5. ӨЗІН-ӨЗІ БАҒАЛАУ ЖӘНЕ ҚОРЫТЫНДЫ НӘТИЖЕ + ҚАТЕМЕН ЖҰМЫС
+           ======================================================================== */
+        function selectReflection(type, value, element) {
+            APP_STATE[type] = value;
+            const parent = element.parentElement;
+            Array.from(parent.children).forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function collectMistakes() {
+            const mistakes = [];
+
+            // Қызығушылықты ояту қателері
+            WARMUP_DATA.forEach(item => {
+                if (warmupUserSelections[item.id] !== item.correct) {
+                    mistakes.push({
+                        id: item.id,
+                        section: '1-бөлім (Қызығушылықты ояту)',
+                        question: item.statement,
+                        correctAnswer: item.correct ? 'Тарихи дерек' : 'Жалған',
+                        reason: item.explanation,
+                        stepToRetry: 1
+                    });
+                }
+            });
+
+            // 4-бөлім қателері
+            const t1 = document.querySelector('input[name="t1"]:checked');
+            if (!t1 || t1.value !== 'b') {
+                mistakes.push({
+                    id: 't1',
+                    section: '4-бөлім (1-тапсырма)',
+                    question: '1498 жылы Африканы айналып Үндістанға теңіз жолын ашқан саяхатшы кім?',
+                    correctAnswer: 'Ә) Васко да Гама',
+                    reason: 'Васко да Гама 1497–1498 жж. Африканың оңтүстік шетін айналып өтіп, Үндістанның Каликут портына жетті.',
+                    stepToRetry: 4
+                });
+            }
+
+            const t2Checked = Array.from(document.querySelectorAll('input[name="t2"]:checked')).map(el => el.value);
+            if (!(t2Checked.length === 2 && t2Checked.includes('a') && t2Checked.includes('c'))) {
+                mistakes.push({
+                    id: 't2',
+                    section: '4-бөлім (2-тапсырма)',
+                    question: 'Ұлы географиялық ашуларға мүмкіндік берген құралдар мен кеме түрі?',
+                    correctAnswer: 'А) Компас және астролябия; Б) Желкенді «Каравелла» кемесі',
+                    reason: 'XV ғасырда бағытты анықтау үшін компас пен астролябия, ал ашық мұхитта жүзу үшін жеңіл әрі жүрдек каравелла кемелері қолданылды.',
+                    stepToRetry: 4
+                });
+            }
+
+            if (!(document.getElementById('t3_1').value === 'america' &&
+                  document.getElementById('t3_2').value === 'earth' &&
+                  document.getElementById('t3_3').value === 'name')) {
+                mistakes.push({
+                    id: 't3',
+                    section: '4-бөлім (3-тапсырма • Сәйкестендіру)',
+                    question: 'Саяхатшыларды олардың тарихи жетістіктерімен сәйкестендіру',
+                    correctAnswer: 'Колумб → Американы ашты; Магеллан → Жер шарын айналды; Веспуччи → «Жаңа Дүние» екенін дәлелдеді',
+                    reason: 'Америго Веспуччи Колумб ашқан жердің Үндістан емес, жаңа құрлық екенін дәлелдегендіктен құрлық оның атымен «Америка» аталды.',
+                    stepToRetry: 4
+                });
+            }
+
+            const w1 = document.getElementById('t4_1').value.trim().toLowerCase();
+            const w2 = document.getElementById('t4_2').value.trim().toLowerCase();
+            if (!(w1.includes('дәмдеуіш') && w2.includes('атлант'))) {
+                mistakes.push({
+                    id: 't4',
+                    section: '4-бөлім (4-тапсырма • Бос орын)',
+                    question: 'Сауда тауары мен басты мұхит атауын жазу',
+                    correctAnswer: '1-сөз: дәмдеуіштер; 2-сөз: Атлант',
+                    reason: 'Еуропалықтар Шығыстан дәмдеуіштер іздеді, ал жаңа жолдар ашылған соң әлемдік сауда орталығы Атлант мұхитына ауысты.',
+                    stepToRetry: 4
+                });
+            }
+
+            if (!(APP_STATE.tfAnswers.t5_1 === true && APP_STATE.tfAnswers.t5_2 === true)) {
+                mistakes.push({
+                    id: 't5',
+                    section: '4-бөлім (5-тапсырма • Дұрыс/Бұрыс)',
+                    question: '«Колумб алмасуы» және Испания мен Португалия бәсекелестігі',
+                    correctAnswer: 'А) Дұрыс; Ә) Дұрыс',
+                    reason: 'Картоп пен жүгері Америкадан әкелінді, ал алғашқы теңіз экспедицияларын Испания мен Португалия ұйымдастырды.',
+                    stepToRetry: 4
+                });
+            }
+
+            if (!(APP_STATE.orderItems[0].id === 'ord1' &&
+                  APP_STATE.orderItems[1].id === 'ord2' &&
+                  APP_STATE.orderItems[2].id === 'ord3')) {
+                mistakes.push({
+                    id: 't6',
+                    section: '4-бөлім (6-тапсырма • Хронология)',
+                    question: 'Оқиғаларды ертеден кейінге қарай орналастыру',
+                    correctAnswer: '1. Колумб (1492 ж.) → 2. Васко да Гама (1498 ж.) → 3. Магеллан (1519–1522 жж.)',
+                    reason: 'Алдымен Америка ашылды (1492), кейін Үндістанға жол табылды (1498), соңында Жер шарын айналу саяхаты жасалды (1519–1522).',
+                    stepToRetry: 4
+                });
+            }
+
+            const t7 = document.querySelector('input[name="t7"]:checked');
+            if (!t7 || t7.value !== 'b') {
+                mistakes.push({
+                    id: 't7',
+                    section: '4-бөлім (7-тапсырма • Өмірмен байланыс)',
+                    question: 'Какао, картоп және қызанақтың біздің дастарханымызға келу себебі?',
+                    correctAnswer: 'Ә) Ескі Дүние мен Жаңа Дүние арасындағы «Колумб алмасуының» нәтижесі',
+                    reason: 'Құрлықтар арасындағы өсімдіктер мен жануарлар алмасуы тарихта «Колумб алмасуы» деп аталады.',
+                    stepToRetry: 4
+                });
+            }
+
+            // 5-бөлім қателері
+            const c1 = document.querySelector('input[name="c1"]:checked');
+            if (!c1 || c1.value !== 'a') {
+                mistakes.push({
+                    id: 'c1',
+                    section: '5-бөлім (Бекіту 1)',
+                    question: 'Еуропадағы «бағалар төңкерісі» нені білдіреді?',
+                    correctAnswer: 'А) Америкадан көп алтын мен күміс әкелінуінен ақша құнсызданып, тауар бағасы өсті',
+                    reason: 'Айналымда алтын мен күміс монеталар тым көбейген кезде, олардың сатып алу қабілеті төмендеп, азық-түлік қымбаттайды.',
+                    stepToRetry: 5
+                });
+            }
+
+            const c2 = document.querySelector('input[name="c2"]:checked');
+            if (!c2 || c2.value !== 'a') {
+                mistakes.push({
+                    id: 'c2',
+                    section: '5-бөлім (Бекіту 2)',
+                    question: '1494 жылғы Тордесильяс келісімі қандай үрдістің басталғанын көрсетеді?',
+                    correctAnswer: 'А) Дүниежүзін отарлау (колониялау) және ықпал ету аймақтарына бөлудің басталуын',
+                    reason: 'Испания мен Португалия жаңа ашылған жерлерді өздерінің отары (колониясы) ретінде бөліске салды.',
+                    stepToRetry: 5
+                });
+            }
+
+            const c3Checked = Array.from(document.querySelectorAll('input[name="c3"]:checked')).map(el => el.value);
+            if (!(c3Checked.length === 2 && c3Checked.includes('a') && c3Checked.includes('c'))) {
+                mistakes.push({
+                    id: 'c3',
+                    section: '5-бөлім (Бекіту 3)',
+                    question: 'Америкаға Еуропадан апарылған жануарлар мен өсімдіктерді таңдау',
+                    correctAnswer: 'А) Жылқы және ірі қара мал; Б) Бидай және қант қамысы',
+                    reason: 'Америкада еуропалықтар келгенге дейін жылқы мен бидай болмаған, олар Ескі Дүниеден жеткізілді.',
+                    stepToRetry: 5
+                });
+            }
+
+            APP_STATE.mistakesList = mistakes;
+            return mistakes;
+        }
+
+        function finishLesson() {
+            // Егер оқушы "Тексеру" батырмасын баспай өтіп кетсе, автоматты түрде есептейміз
+            checkWarmup();
+            checkPracticeTasks();
+            checkConsolidationTasks();
+
+            if (APP_STATE.timerInterval) {
+                clearInterval(APP_STATE.timerInterval);
+                APP_STATE.timerInterval = null;
+            }
+
+            const totalScore = APP_STATE.scores.warmup + APP_STATE.scores.practice + APP_STATE.scores.consolidation;
+            const maxScore = APP_STATE.maxTotalScore;
+            const percentage = Math.round((totalScore / maxScore) * 100);
+
+            document.getElementById('resStudentName').textContent = APP_STATE.studentName;
+            document.getElementById('resStudentClass').textContent = APP_STATE.studentClass;
+            document.getElementById('resTimeSpent').textContent = formatTime(APP_STATE.secondsElapsed);
+            document.getElementById('resPercent').textContent = percentage + '%';
+            document.getElementById('resScoreText').textContent = `${totalScore} / ${maxScore} ұпай`;
+            document.getElementById('resReflectionText').textContent =
+                `Тақырыпты меңгеру: «${APP_STATE.understanding}» | Өз бағасы: «${APP_STATE.quality}»`;
+
+            // Жетістік деңгейін анықтау
+            const banner = document.getElementById('resLevelBanner');
+            if (percentage >= 90) {
+                banner.textContent = '🏆 Керемет нәтиже! Сен нағыз тарих зерттеушісісің!';
+                banner.style.background = '#DCFCE7';
+                banner.style.color = '#166534';
+                banner.style.border = '2px solid #22C55E';
+            } else if (percentage >= 70) {
+                banner.textContent = '👏 Жақсы жұмыс! Тақырыпты жақсы меңгердің!';
+                banner.style.background = '#E0F2FE';
+                banner.style.color = '#075985';
+                banner.style.border = '2px solid #0284C7';
+            } else if (percentage >= 50) {
+                banner.textContent = '💪 Тағы бір қайталап көр! Сенің қолыңнан келеді!';
+                banner.style.background = '#FEF3C7';
+                banner.style.color = '#92400E';
+                banner.style.border = '2px solid #F59E0B';
+            } else {
+                banner.textContent = '📚 Оқулықтағы барлық мәтінді қайта оқып шық!';
+                banner.style.background = '#FEE2E2';
+                banner.style.color = '#991B1B';
+                banner.style.border = '2px solid #EF4444';
+            }
+
+            const mistakes = collectMistakes();
+            document.getElementById('mistakeCountBadge').textContent = mistakes.length;
+            renderMistakesPanel(mistakes);
+
+            goToStep(7);
+        }
+
+        function renderMistakesPanel(mistakes) {
+            const container = document.getElementById('mistakesContainer');
+            container.innerHTML = '';
+
+            if (mistakes.length === 0) {
+                container.innerHTML = `
+                    <div style="background:#DCFCE7; color:#166534; padding:20px; border-radius:12px; text-align:center; font-weight:700;">
+                        🎉 Құттықтаймыз! Сіз барлық тапсырманы қатесіз, 100% дұрыс орындадыңыз!
+                    </div>
+                `;
+                return;
+            }
+
+            mistakes.forEach((m, index) => {
+                const div = document.createElement('div');
+                div.className = 'mistake-card';
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                        <span style="background:#FEB2B2; color:#742A2A; padding:3px 10px; border-radius:12px; font-size:0.82rem; font-weight:800;">
+                            ${index + 1}-қате • ${m.section}
+                        </span>
+                        <button class="btn btn-outline" style="padding:6px 14px; font-size:0.85rem;" onclick="retryMistakeStep(${m.stepToRetry})">
+                            🔄 Бұл тапсырманы қайта орындау
+                        </button>
+                    </div>
+                    <p style="font-weight:700; margin-bottom:6px;">❓ Сұрақ: ${m.question}</p>
+                    <p style="color:#166534; font-weight:700; margin-bottom:6px;">✅ Дұрыс жауап: ${m.correctAnswer}</p>
+                    <p style="color:#475569; font-size:0.93rem;">💡 <strong>Қатенің себебі / Түсіндірме:</strong> ${m.reason}</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleMistakesPanel() {
+            const panel = document.getElementById('mistakesPanel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                panel.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function retryMistakeStep(stepNumber) {
+            // Таймерді қайта қосу
+            if (!APP_STATE.timerInterval) {
+                APP_STATE.timerInterval = setInterval(() => {
+                    APP_STATE.secondsElapsed++;
+                    document.getElementById('timerDisplay').textContent = formatTime(APP_STATE.secondsElapsed);
+                }, 1000);
+            }
+            document.getElementById('mistakesPanel').classList.add('hidden');
+            goToStep(stepNumber);
+        }
+
+        function restartLesson() {
+            // Барлық күйді бастапқы қалпына келтіру
+            APP_STATE.secondsElapsed = 0;
+            APP_STATE.scores = { warmup: 0, practice: 0, consolidation: 0 };
+            APP_STATE.tfAnswers = { t5_1: null, t5_2: null };
+            APP_STATE.understanding = 'Таңдалмады';
+            APP_STATE.quality = 'Таңдалмады';
+            APP_STATE.mistakesList = [];
+
+            Object.keys(warmupUserSelections).forEach(k => warmupUserSelections[k] = null);
+            renderWarmupItems();
+
+            // Барлық input-тарды тазарту
+            document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+            document.getElementById('t3_1').value = '';
+            document.getElementById('t3_2').value = '';
+            document.getElementById('t3_3').value = '';
+            document.getElementById('t4_1').value = '';
+            document.getElementById('t4_2').value = '';
+
+            ['t5_1_true', 't5_1_false', 't5_2_true', 't5_2_false'].forEach(id => {
+                document.getElementById(id).className = 'tf-btn';
+            });
+
+            document.querySelectorAll('.task-container').forEach(c => c.classList.remove('correct-box', 'wrong-box'));
+            document.querySelectorAll('.feedback-box').forEach(f => f.style.display = 'none');
+            document.querySelectorAll('.reflection-card').forEach(r => r.classList.remove('selected'));
+            document.getElementById('mistakesPanel').classList.add('hidden');
+
+            APP_STATE.orderItems = [
+                { id: 'ord2', text: 'Васко да Гаманың Үндістанға теңіз жолын ашуы (1498 ж.)', correctIndex: 1 },
+                { id: 'ord3', text: 'Фернан Магеллан экспедициясының Жер шарын айналуы (1519–1522 жж.)', correctIndex: 2 },
+                { id: 'ord1', text: 'Христофор Колумбтың Америка жағалауына жетуі (1492 ж.)', correctIndex: 0 }
+            ];
+            renderOrderList();
+
+            if (!APP_STATE.timerInterval) {
+                APP_STATE.timerInterval = setInterval(() => {
+                    APP_STATE.secondsElapsed++;
+                    document.getElementById('timerDisplay').textContent = formatTime(APP_STATE.secondsElapsed);
+                }, 1000);
+            }
+
+            goToStep(1);
+        }
+    </script>
+</body>
+</html>
